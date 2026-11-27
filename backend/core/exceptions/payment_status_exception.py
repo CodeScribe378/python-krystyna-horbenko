@@ -1,0 +1,2 @@
+class PaymentStatusException(Exception):
+    pass

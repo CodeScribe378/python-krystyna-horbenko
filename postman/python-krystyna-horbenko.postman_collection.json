@@ -1,0 +1,2134 @@
+{
+  "info": {
+    "_postman_id": "2520d27e-f339-4260-b9f2-d5446b00bd6e",
+    "name": "python-krystyna-horbenko",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51524172",
+    "_collection_link": "https://go.postman.co/collection/51524172-2520d27e-f339-4260-b9f2-d5446b00bd6e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "postUser",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"user2@gmail.com\",\r\n    \"password\": \"2222\",\r\n    \"profile\": {\r\n        \"name\": \"Олександр\",\r\n        \"surname\": \"Шевченко\",\r\n        \"telephone\": \"+3463856743\"\r\n    }\r\n}\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/users",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllUsers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/users",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getUserById",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "\r\n",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/users/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "480002"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "patchUserById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{  \r\n    \"profile\":{\r\n        \"telephone\": \"+3463766783\"\r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/users/:id/profile",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                ":id",
+                "profile"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "480002"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "postManager",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"kristinahor91@hotmail.es\",\r\n    \"password\": \"2222\",\r\n    \"profile\":{\r\n        \"name\": \"Krystyna\",\r\n        \"surname\": \"Horbenko\",\r\n        \"telephone\": \"+34635849322\"\r\n        \r\n    }\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/users/managers",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                "managers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getAllManagers",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/users/managers",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                "managers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deactivateUserById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/users/:id/deactivate",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                ":id",
+                "deactivate"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "480002"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "activateUserById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/users/:id/activate",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "users",
+                ":id",
+                "activate"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "480002"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "res= pm.response.json()\r\npm.environment.set(\"access\", res.access)\r\npm.environment.set(\"refresh\", res.refresh)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "kristinahor91@gmail.com"
+                },
+                {
+                  "key": "password",
+                  "value": "1234"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8888/auth",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "res = pm.response.json()\r\npm.environment.set(\"access\", res.access)\r\npm.environment.set(\"refresh\", res.refresh)"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "refresh",
+                  "value": "{{refresh}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8888/auth/refresh",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "postPasswordToGetToken",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\":\"kristinahor91@hotmail.es\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/auth/request_recovery",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "auth",
+                "request_recovery"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "postTokenForRecoveryPassword",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"3333\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/auth/recovery_password/:token",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "auth",
+                "recovery_password",
+                ":token"
+              ],
+              "variable": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0a09}}"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "products",
+      "item": [
+        {
+          "name": "postProduct",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\" : \"Premium\",\r\n    \"description\": \"Дозволяє користувачу публікувати необмежену кількість оголошень протягом одного року.\",\r\n    \"type\": \"subscription\",\r\n    \"slug\": \"premium\",\r\n    \"price\": 80,\r\n    \"currency\": \"EUR\",\r\n    \"duration_days\": 365\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/products",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProducts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/products",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getProductById",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/products/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "120001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateProductById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"price\": 90\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/products/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "120001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteProductById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/products/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "products",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "90002"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "cars",
+      "item": [
+        {
+          "name": "postCarsBrand",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Nisssan\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/cars/brands",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCarsBrand",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/brands",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCarBrandById",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/brands/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "150001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCarBrandById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Nissan\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/cars/brands/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "150001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCarBrandById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/brands/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "120001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addModelToBrand",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Nissan Micras\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/cars/brands/:id/models",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "brands",
+                ":id",
+                "models"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "150001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCarModelById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/models/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "models",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "180001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCarModelById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Nissan Mikra\"\r\n\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/cars/models/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "models",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "180001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCarModelById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/models/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "models",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "180001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "postMessageAboutMissingBand",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"brand\": \"Nissan\",\r\n    \"model\":\"Nissan Qashqa\",\r\n    \"message\": \"У каталозі відсутня модель Nissan Qashqai. Прошу розглянути можливість її додавання.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/cars/messages",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMessages",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/messages",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "messages"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMessageById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/messages/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "messages",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "90004"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteMessageById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/cars/messages/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "cars",
+                "messages",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "120001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "geo",
+      "item": [
+        {
+          "name": "postCountry",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Україна\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/geo/countries",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCountries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/geo/countries",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getCountryById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/geo/countries/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "240001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateCountryById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Україна\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/geo/countries/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "180001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteCountryById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/geo/countries/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "240001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "addRegionToCountry",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Львівська область\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/geo/countries/:id/regions",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "countries",
+                ":id",
+                "regions"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getRegionById",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/geo/regions/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "regions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateRegionById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Львівська\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/geo/regions/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "regions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "210001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteRegionById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/geo/regions/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "geo",
+                "regions",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "210001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "listings",
+      "item": [
+        {
+          "name": "postListing",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"brand_id\": 150001,\r\n    \"model_id\": 180002,\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний. Попередній власник - падло і залишив кілька подряпин на кузові, але на експлуатацію це не впливає.\",\r\n    \"country_id\": 210001,\r\n    \"region_id\": 180001,\r\n    \"price_original\": 30000,\r\n    \"currency_original\": \"EUR\"\r\n\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/listings",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getListingsWithoutAuth",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getListingsWithAuth",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getListingByIdWithoutAuth",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "360001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getListingByIdWithAuth",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "390001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateListingById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"price_original\": 50000\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/update",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "update"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "360001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateListingDescriptionById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського падло використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний. Попередній власник був справжній і залишив кілька подряпин на кузові, але на експлуатацію це не впливає.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/description",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "description"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "390001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteListingById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "330001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "putMainPhoto",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "main_photo",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/krist/Desktop/car.webp"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/main_photo",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "main_photo"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "330002"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "postCollectionPhotoToListing",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": [
+                    "/C:/Users/krist/Desktop/car2.png"
+                  ]
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/collection_photos",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "collection_photos"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "330001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "deleteListingCollectionPhotoById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "photo",
+                  "type": "file",
+                  "src": [],
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/collection_photos/:photo_id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "collection_photos",
+                ":photo_id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "330001"
+                },
+                {
+                  "key": "photo_id",
+                  "value": "30001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMyListings",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings/my",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                "my"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getListingStatById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/listings/:id/stats",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "stats"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "390001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "updateDescriptionListingByIdForManager",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний, є кілька подряпин на кузові, але на експлуатацію це не впливає.\"\r\n    \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8888/listings/:id/moderation/description",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "listings",
+                ":id",
+                "moderation",
+                "description"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "390001"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "item": [
+        {
+          "name": "buyProductById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/payments/products/:id/buy",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "payments",
+                "products",
+                ":id",
+                "buy"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "120001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "confirmPaymentById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/payments/:id/confirm",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "payments",
+                ":id",
+                "confirm"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "210001"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getPaymentById",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/payments/:id",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "payments",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "150009"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getPayments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/payments",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "getMyPayment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{access}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8888/payments/my_payments",
+              "host": [
+                "localhost"
+              ],
+              "port": "8888",
+              "path": [
+                "payments",
+                "my_payments"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0a09",
+      "secret": true
+    }
+  ]
+}
