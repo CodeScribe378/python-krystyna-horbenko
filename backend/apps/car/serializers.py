@@ -14,21 +14,30 @@ class CarModelSerializer(ModelSerializer):
     class Meta:
         model = CarModel
         fields = ('id', 'name')
-
+        extra_kwargs = {
+            "name": {
+                'validators': [UniqueValidator(queryset=CarModel.objects.all(),
+                                               message='Назва моделі з такою назвою вже існує.')],
+                'error_messages': {
+                    'max_length': "Назва моделі не може містити більше 20 символів"
+                }
+            },
+        }
 
 class CarBrandSerializer(ModelSerializer):
     models = CarModelSerializer(many=True, read_only=True)
-    name = serializers.CharField(
-        validators=[
-            UniqueValidator(
-                queryset=CarBrandModel.objects.all(),
-                message='Бренд автомобіля з такою назвою вже існує.'
-            )
-        ]
-    )
     class Meta:
         model = CarBrandModel
         fields = ('id', 'name', 'models')
+        extra_kwargs = {
+            "name": {
+                'validators': [UniqueValidator(queryset=CarBrandModel.objects.all(),
+                                               message='Бренд автомобіля з такою назвою вже існує.')],
+                'error_messages': {
+                    'max_length': "Назва не може містити більше 20 символів"
+                }
+            },
+        }
 
 class UserMessageSerializer(ModelSerializer):
     name = serializers.CharField(source='profile.name')

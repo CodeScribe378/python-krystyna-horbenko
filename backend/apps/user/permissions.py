@@ -59,7 +59,7 @@ class CanViewOrCreateListing(BasePermission):
         if request.method == "GET":
             return True
         return bool(request.user and request.user.is_authenticated and(
-            request.user.global_role in( RoleChoice.SELLER, RoleChoice.BUYER)))
+            request.user.global_role in( RoleChoice.SELLER, RoleChoice.BUYER, RoleChoice.ADMIN)))
 
 class CanEditDescription(BasePermission):
     def has_object_permission(self, request, view, obj):
@@ -73,7 +73,7 @@ class CanManageMessageAboutMissingBrandOrModel(BasePermission):
         if not request.user or not request.user.is_authenticated:
             return False
         if request.method == "POST":
-            return bool(request.user and request.user.is_authenticated and (request.user.global_role == RoleChoice.SELLER or request.user.is_superuser))
+            return bool(request.user and request.user.is_authenticated and request.user.global_role in [RoleChoice.SELLER, RoleChoice.BUYER, RoleChoice.ADMIN])
         return bool(request.user and request.user.is_authenticated and (request.user.global_role == RoleChoice.MANAGER or request.user.is_superuser))
 
 
@@ -103,7 +103,7 @@ class CanRetrieveOrDeleteListing(BasePermission):
         )
     def has_object_permission(self, request, view, obj):
         if request.method == "GET":
-            if obj.status == StatusChoice.ACTIVE:
+            if obj.status == StatusChoice.ACTIVE and obj.user.is_active:
                 return True
             return bool(
                 request.user.is_authenticated

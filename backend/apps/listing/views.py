@@ -4,6 +4,8 @@ from rest_framework import status
 from rest_framework.generics import GenericAPIView, ListAPIView, RetrieveDestroyAPIView, UpdateAPIView
 from rest_framework.response import Response
 
+from core.pagination import PagePagination
+from core.services.currency_service import CurrencyService
 from core.services.photo_service import PhotoCollectionService
 
 from apps.listing.models import ListingModel, ListingViewModel
@@ -34,11 +36,21 @@ from apps.user.permissions import (
 
 class ListingsListCreateAPIView(GenericAPIView):
     permission_classes = (CanViewOrCreateListing,)
+    pagination_class = PagePagination
     def get_queryset(self):
         user = self.request.user
         return ListingQueryService.get_listings_for_users(user)
     def get(self, *args, **kwargs):
         listings = self.get_queryset()
+        page = self.paginate_queryset(listings)
+        if page is not None:
+            serializer = ListingSerializer(
+                page,
+                many=True
+            )
+            return self.get_paginated_response(
+                serializer.data
+            )
         serializer = ListingSerializer(instance = listings, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -50,13 +62,19 @@ class ListingsListCreateAPIView(GenericAPIView):
         serializer = ListingSerializer(data=data)
         serializer.is_valid(raise_exception=True)
         listing = serializer.save(user=user)
+
+        CurrencyService.update_listing_currency(listing.id)
+        listing.refresh_from_db()
+
         if ListingModerationService.moderate_listing_after_create(listing):
             return Response(
                 {
-                    "detail": "Ваше оголошення містить ненормативну лексику. Будь ласка, відредагуйте його. Маєте 3 спроби."
+                    "detail": "Ваше оголошення містить ненормативну лексику. Будь ласка, відредагуйте його. Маєте 3 спроби.",
+                    "listing":  ListingSerializer(listing).data
                 },
                 status=status.HTTP_201_CREATED
             )
+
         response_serializer = ListingSerializer(listing)
         return Response(response_serializer.data, status=status.HTTP_201_CREATED)
 
@@ -162,8 +180,10 @@ class ListingUpdateAPIView(GenericAPIView):
         serializer = ListingUpdateSerializer(instance=listing, data=data, partial=True)
         serializer.is_valid(raise_exception=True)
         listing = serializer.save()
+        if 'price_original' in data:
+            CurrencyService.update_listing_currency(listing.id)
+            listing.refresh_from_db()
         response_final = ListingSerializer(listing)
-        print(serializer.validated_data)
         return Response(response_final.data, status=status.HTTP_200_OK)
 
 
@@ -192,7 +212,7 @@ class ListingStatsAPIView(GenericAPIView):
 
 class MyListingListAPIView(ListAPIView):
     serializer_class = ListingSerializer
-    permission_classes = (IsSellerUser,)
+    permission_classes = [IsSellerUser| IsSuperUser]
     def get_queryset(self):
         return ListingModel.objects.filter(user=self.request.user)
 

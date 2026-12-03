@@ -28,23 +28,35 @@ class ListingStatsService:
             "views_month": listing.views.filter(viewed_at__gte=month_ago).count(),
             "avg_price_region_in_uah": ListingModel.objects.filter(
                 region=listing.region,
+                brand=listing.brand,
+                model=listing.model,
                 status=StatusChoice.ACTIVE
-            ).aggregate(avg=Avg('price_in_uah'))['avg'] or 0,
+            ).aggregate(avg=Avg('price_in_uah'))['avg'],
             "avg_price_region_in_usd": ListingModel.objects.filter(
                 region=listing.region,
+                brand= listing.brand,
+                model=listing.model,
                 status=StatusChoice.ACTIVE
-            ).aggregate(avg=Avg('price_in_usd'))['avg'] or 0,
+            ).aggregate(avg=Avg('price_in_usd'))['avg'],
             "avg_price_region_in_eur": ListingModel.objects.filter(
                 region=listing.region,
+                brand=listing.brand,
+                model=listing.model,
                 status=StatusChoice.ACTIVE
-            ).aggregate(avg=Avg('price_in_eur'))['avg'] or 0,
+            ).aggregate(avg=Avg('price_in_eur'))['avg'],
             "avg_price_country_in_uah": ListingModel.objects.filter(country=listing.country,
-                status=StatusChoice.ACTIVE
-            ).aggregate(avg=Avg('price_in_uah'))['avg'] or 0,
+                                                                    brand=listing.brand,
+                                                                    model=listing.model,
+                                                                    status=StatusChoice.ACTIVE
+            ).aggregate(avg=Avg('price_in_uah'))['avg'],
             "avg_price_country_in_eur": ListingModel.objects.filter(country=listing.country,
+                                                                    brand=listing.brand,
+                                                                    model=listing.model,
                                                                     status=StatusChoice.ACTIVE
-                                                                    ).aggregate(avg=Avg('price_in_eur'))['avg'] or 0,
+                                                                    ).aggregate(avg=Avg('price_in_eur'))['avg'],
             "avg_price_country_in_usd": ListingModel.objects.filter(country=listing.country,
+                                                                    brand=listing.brand,
+                                                                    model=listing.model,
                                                                     status=StatusChoice.ACTIVE
-                                                                    ).aggregate(avg=Avg('price_in_usd'))['avg'] or 0
+                                                                    ).aggregate(avg=Avg('price_in_usd'))['avg']
         }

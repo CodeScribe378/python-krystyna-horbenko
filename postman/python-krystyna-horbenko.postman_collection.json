@@ -20,7 +20,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"user2@gmail.com\",\r\n    \"password\": \"2222\",\r\n    \"profile\": {\r\n        \"name\": \"Олександр\",\r\n        \"surname\": \"Шевченко\",\r\n        \"telephone\": \"+3463856743\"\r\n    }\r\n}\r\n\r\n\r\n",
+              "raw": "{\r\n    \"email\": \"user5@gmail.com\",\r\n    \"password\": \"2222\",\r\n    \"profile\": {\r\n        \"name\": \"Олександр\",\r\n        \"surname\": \"Шевченко\",\r\n        \"telephone\": \"+3463856743\"\r\n    }\r\n}\r\n\r\n\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -108,7 +108,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "480002"
+                  "value": "690002"
                 }
               ]
             }
@@ -132,7 +132,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{  \r\n    \"profile\":{\r\n        \"telephone\": \"+3463766783\"\r\n    }\r\n}",
+              "raw": "{  \r\n    \"profile\":{\r\n        \"telephone\": \"+3463766799\"\r\n    }\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -153,7 +153,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "480002"
+                  "value": "690002"
                 }
               ]
             }
@@ -177,7 +177,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\": \"kristinahor91@hotmail.es\",\r\n    \"password\": \"2222\",\r\n    \"profile\":{\r\n        \"name\": \"Krystyna\",\r\n        \"surname\": \"Horbenko\",\r\n        \"telephone\": \"+34635849322\"\r\n        \r\n    }\r\n}",
+              "raw": "{\r\n    \"email\": \"oksanamanager@gmail.com\",\r\n    \"password\": \"2222\",\r\n    \"profile\":{\r\n        \"name\": \"Оксана\",\r\n        \"surname\": \"Бондаренко\",\r\n        \"telephone\": \"+34635849322\"\r\n        \r\n    }\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -256,7 +256,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "480002"
+                  "value": "630001"
                 }
               ]
             }
@@ -292,7 +292,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "480002"
+                  "value": "630001"
                 }
               ]
             }
@@ -312,7 +312,9 @@
               "script": {
                 "type": "text/javascript",
                 "exec": [
-                  "res= pm.response.json()\r\npm.environment.set(\"access\", res.access)\r\npm.environment.set(\"refresh\", res.refresh)"
+                  "res= pm.response.json()",
+                  "pm.environment.set(\"access\", res.access)",
+                  "pm.environment.set(\"refresh\", res.refresh)"
                 ]
               }
             }
@@ -335,11 +337,11 @@
               "urlencoded": [
                 {
                   "key": "email",
-                  "value": "kristinahor91@gmail.com"
+                  "value": "user5@gmail.com"
                 },
                 {
                   "key": "password",
-                  "value": "1234"
+                  "value": "2222"
                 }
               ]
             },
@@ -402,7 +404,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"email\":\"kristinahor91@hotmail.es\"\r\n}",
+              "raw": "{\r\n    \"email\":\"user5@gmail.com\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -451,7 +453,7 @@
               "variable": [
                 {
                   "key": "token",
-                  "value": "{{json_web_token_0a09}}"
+                  "value": "{{json_web_token_09sb}}"
                 }
               ]
             }
@@ -480,7 +482,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\" : \"Premium\",\r\n    \"description\": \"Дозволяє користувачу публікувати необмежену кількість оголошень протягом одного року.\",\r\n    \"type\": \"subscription\",\r\n    \"slug\": \"premium\",\r\n    \"price\": 80,\r\n    \"currency\": \"EUR\",\r\n    \"duration_days\": 365\r\n    \r\n}",
+              "raw": "{\r\n    \"name\" : \"Premium\",\r\n    \"description\": \"Дозволяє користувачу публікувати необмежену кількість оголошень протягом одного року.\",\r\n    \"type\": \"subscription\",\r\n    \"slug\": \"premium\",\r\n    \"price\": 80,\r\n    \"currency\": \"EUR\",\r\n    \"duration_days\":360\r\n    \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -539,7 +541,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "120001"
+                  "value": "180001"
                 }
               ]
             }
@@ -563,7 +565,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"price\": 90\r\n}",
+              "raw": "{\r\n    \"price\": 100\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -583,7 +585,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "120001"
+                  "value": "180001"
                 }
               ]
             }
@@ -618,7 +620,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "90002"
+                  "value": "180002"
                 }
               ]
             }
@@ -712,7 +714,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "150001"
+                  "value": "240001"
                 }
               ]
             }
@@ -757,7 +759,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "150001"
+                  "value": "210001"
                 }
               ]
             }
@@ -793,7 +795,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "120001"
+                  "value": "240002"
                 }
               ]
             }
@@ -839,7 +841,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "150001"
+                  "value": "240003"
                 }
               ]
             }
@@ -865,7 +867,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "180001"
+                  "value": "300001"
                 }
               ]
             }
@@ -889,7 +891,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Nissan Mikra\"\r\n\r\n\r\n}",
+              "raw": "{\r\n    \"name\": \"Nissan Micra\"\r\n\r\n\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -910,7 +912,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "180001"
+                  "value": "300001"
                 }
               ]
             }
@@ -946,7 +948,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "180001"
+                  "value": "270001"
                 }
               ]
             }
@@ -970,7 +972,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"brand\": \"Nissan\",\r\n    \"model\":\"Nissan Qashqa\",\r\n    \"message\": \"У каталозі відсутня модель Nissan Qashqai. Прошу розглянути можливість її додавання.\"\r\n}",
+              "raw": "{\r\n    \"brand\": \"Nissan\",\r\n    \"model\":\"Nissan Quashkai\",\r\n    \"message\": \"У каталозі відсутня модель Nissan Quashkai. Прошу розглянути можливість її додавання.\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1114,7 +1116,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Україна\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Українаa\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1173,7 +1175,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "240001"
+                  "value": "300001"
                 }
               ]
             }
@@ -1218,7 +1220,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "180001"
+                  "value": "300001"
                 }
               ]
             }
@@ -1254,7 +1256,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "240001"
+                  "value": "27000"
                 }
               ]
             }
@@ -1278,7 +1280,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Львівська область\"\r\n\r\n}",
+              "raw": "{\r\n    \"name\": \"Хмельницька\"\r\n\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1300,7 +1302,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "1"
+                  "value": "330001"
                 }
               ]
             }
@@ -1326,7 +1328,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "1"
+                  "value": "270002"
                 }
               ]
             }
@@ -1350,7 +1352,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"name\": \"Львівська\"\r\n}",
+              "raw": "{\r\n    \"name\": \"Хмельницька область\"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1371,7 +1373,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "210001"
+                  "value": "270002"
                 }
               ]
             }
@@ -1407,7 +1409,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "210001"
+                  "value": "300001"
                 }
               ]
             }
@@ -1436,7 +1438,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"brand_id\": 150001,\r\n    \"model_id\": 180002,\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний. Попередній власник - падло і залишив кілька подряпин на кузові, але на експлуатацію це не впливає.\",\r\n    \"country_id\": 210001,\r\n    \"region_id\": 180001,\r\n    \"price_original\": 30000,\r\n    \"currency_original\": \"EUR\"\r\n\r\n}",
+              "raw": "{\r\n    \"brand_id\": 180001,\r\n    \"model_id\": 240002,\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний.\",\r\n    \"country_id\": 270001,\r\n    \"region_id\": 240001,\r\n    \"price_original\": 20000,\r\n    \"currency_original\": \"EUR\"\r\n\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1526,7 +1528,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "360001"
+                  "value": "480003"
                 }
               ]
             }
@@ -1561,7 +1563,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "390001"
+                  "value": "480003"
                 }
               ]
             }
@@ -1585,7 +1587,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"price_original\": 50000\r\n    \r\n}",
+              "raw": "{\r\n    \"price_original\": 50000\r\n    \r\n    \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1606,7 +1608,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "360001"
+                  "value": "570002"
                 }
               ]
             }
@@ -1630,7 +1632,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського падло використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний. Попередній власник був справжній і залишив кілька подряпин на кузові, але на експлуатацію це не впливає.\"\r\n}",
+              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний. \"\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1651,7 +1653,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "390001"
+                  "value": "570002"
                 }
               ]
             }
@@ -1686,7 +1688,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "330001"
+                  "value": "570002"
                 }
               ]
             }
@@ -1734,7 +1736,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "330002"
+                  "value": "570002"
                 }
               ]
             }
@@ -1782,7 +1784,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "330001"
+                  "value": "570002"
                 }
               ]
             }
@@ -1804,17 +1806,6 @@
             },
             "method": "DELETE",
             "header": [],
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "key": "photo",
-                  "type": "file",
-                  "src": [],
-                  "disabled": true
-                }
-              ]
-            },
             "url": {
               "raw": "localhost:8888/listings/:id/collection_photos/:photo_id",
               "host": [
@@ -1830,11 +1821,11 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "330001"
+                  "value": "570002"
                 },
                 {
                   "key": "photo_id",
-                  "value": "30001"
+                  "value": "60001"
                 }
               ]
             }
@@ -1899,7 +1890,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "390001"
+                  "value": "450001"
                 }
               ]
             }
@@ -1923,7 +1914,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний, є кілька подряпин на кузові, але на експлуатацію це не впливає.\"\r\n    \r\n}",
+              "raw": "{\r\n    \"description\": \"Nissan Micra 2018 року випуску в хорошому технічному стані. Автомобіль економний, добре підходить для міського використання та щоденних поїздок. Двигун працює справно, ходова частина обслужена, салон охайний, є кілька  подряпин на кузові, але на експлуатацію це не впливає.\"\r\n    \r\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1945,7 +1936,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "390001"
+                  "value": "570002"
                 }
               ]
             }
@@ -1987,7 +1978,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "120001"
+                  "value": "180002"
                 }
               ]
             }
@@ -2023,7 +2014,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "210001"
+                  "value": "300001"
                 }
               ]
             }
@@ -2058,7 +2049,7 @@
               "variable": [
                 {
                   "key": "id",
-                  "value": "150009"
+                  "value": "300001"
                 }
               ]
             }
@@ -2094,7 +2085,7 @@
           "response": []
         },
         {
-          "name": "getMyPayment",
+          "name": "getMyPayments",
           "request": {
             "auth": {
               "type": "bearer",
@@ -2128,6 +2119,10 @@
   "variable": [
     {
       "key": "json_web_token_0a09",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_09sb",
       "secret": true
     }
   ]

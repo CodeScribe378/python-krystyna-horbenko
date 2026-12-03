@@ -1,3 +1,4 @@
+
 from django.contrib.auth.models import UserManager as Manager
 
 from apps.user.choices import RoleChoice
@@ -18,6 +19,7 @@ class UserManager(Manager):
         return user
 
     def create_superuser(self,email=None,password=None,**extra_fields):
+        from apps.user.models import ProfileModel
 
         extra_fields.setdefault('is_active',True)
         extra_fields.setdefault('is_staff',True)
@@ -34,5 +36,11 @@ class UserManager(Manager):
             raise ValueError('Суперкористувач повинен мати global_role=ADMIN')
 
         user = self.create_user(email, password, **extra_fields)
+        ProfileModel.objects.create(
+            user=user,
+            name='Admin',
+            surname='Admin',
+            telephone='+380000000000'
+        )
         return user
 

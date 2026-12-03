@@ -19,7 +19,7 @@ from apps.user.permissions import IsManagerUser, IsOwnerOnly, IsSellerUser, IsSu
 UserModel = get_user_model()
 
 class BuyProductAPIView(GenericAPIView):
-    permission_classes = (IsSellerUser,)
+    permission_classes = [IsSellerUser|IsSuperUser]
 
     def post(self,  *args, **kwargs):
         user = self.request.user
@@ -68,7 +68,7 @@ class PaymentRetrieveAPIView(RetrieveAPIView):
 
 class MyPaymentAPIView(ListAPIView):
     serializer_class = PersonalPaymentSerializer
-    permission_classes = [IsSellerUser]
+    permission_classes = [IsSellerUser| IsSuperUser]
 
     def get_queryset(self):
         return PaymentModel.objects.filter(user=self.request.user)

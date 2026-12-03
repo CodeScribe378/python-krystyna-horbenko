@@ -10,6 +10,8 @@ from rest_framework.generics import (
 )
 from rest_framework.response import Response
 
+from core.pagination import PagePagination
+
 from apps.car.models import CarBrandModel, CarModel, MissingCarMessageModel
 from apps.car.serializers import CarBrandSerializer, CarModelSerializer, MissingCarMessageSerializer
 from apps.user.permissions import AllowSafeMethods, CanManageMessageAboutMissingBrandOrModel, IsManagerUser, IsSuperUser
@@ -19,6 +21,7 @@ class CarBrandListCreateAPIView(ListCreateAPIView):
     queryset = CarBrandModel.objects.all()
     serializer_class = CarBrandSerializer
     permission_classes = [AllowSafeMethods| IsManagerUser | IsSuperUser]
+    pagination_class = None
 
 class CarBrandRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = CarBrandModel.objects.all()
@@ -68,9 +71,13 @@ class CarModelRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
 
 class MissingModelMessageListCreateAPIView(GenericAPIView):
     permission_classes = (CanManageMessageAboutMissingBrandOrModel,)
-
+    pagination_class = PagePagination
     def get(self, *args, **kwargs):
        cars = MissingCarMessageModel.objects.all()
+       page = self.paginate_queryset(cars)
+       if page is not None:
+           serializer = MissingCarMessageSerializer(page, many=True)
+           return self.get_paginated_response(serializer.data)
        serializer = MissingCarMessageSerializer(cars, many=True)
        return Response(serializer.data, status=status.HTTP_200_OK)
 

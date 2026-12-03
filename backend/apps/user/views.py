@@ -5,10 +5,11 @@ from rest_framework import status
 from rest_framework.generics import GenericAPIView, ListCreateAPIView, RetrieveAPIView, UpdateAPIView
 from rest_framework.response import Response
 
+from core.pagination import PagePagination
+
 from apps.user.choices import RoleChoice
 from apps.user.permissions import AllowCreateOrManagerList, CanManageUserStatus, IsManagerUser, IsOwnerUser, IsSuperUser
 from apps.user.serializers import UserProfileUpdateSerializer, UserSerializer
-from apps.user.services.user_management_status import UserManagementStatusService
 
 UserModel = get_user_model()
 
@@ -32,9 +33,19 @@ class UserProfileUpdateAPIView(UpdateAPIView):
 
 class UserManagerListCreateAPIView(GenericAPIView):
     permission_classes = (IsSuperUser,)
+    pagination_class = PagePagination
 
     def get(self, *args, **kwargs):
         managers = UserModel.objects.filter(global_role=RoleChoice.MANAGER)
+        page = self.paginate_queryset(managers)
+        if page is not None:
+            serializer = UserSerializer(
+                page,
+                many=True
+            )
+            return self.get_paginated_response(
+                serializer.data
+            )
         serializer = UserSerializer(instance=managers, many=True)
         return Response(serializer.data, status=status.HTTP_200_OK)
 
@@ -57,7 +68,8 @@ class DeactivateUserAPIView(GenericAPIView):
                 {"detail": "Користувач вже деактивований."},
                 status=status.HTTP_400_BAD_REQUEST
             )
-        UserManagementStatusService.deactivate_user(target_user)
+        target_user.is_active = False
+        target_user.save()
         return Response({"detail": "Користувача деактивовано."}, status=status.HTTP_200_OK )
 
 class ActivateUserAPIView(GenericAPIView):

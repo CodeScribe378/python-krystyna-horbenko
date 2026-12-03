@@ -20,7 +20,7 @@ class DescriptionSerializer(serializers.ModelSerializer):
 class ListingMainPhotoSerializer(serializers.ModelSerializer):
     class Meta:
         model =ListingModel
-        fields = ('main_photo',)
+        fields = ('id','main_photo',)
     def validate_main_photo(self, main_photo):
         return validate_image_format(main_photo)
 
@@ -38,7 +38,7 @@ class PublicUserSerializer(serializers.ModelSerializer):
 class PhotoCollectionSerializer(serializers.ModelSerializer):
     class Meta:
         model = ListingPhotoCollectionModel
-        fields = ('photo',)
+        fields = ('id','photo',)
 
     def validate_photo(self, photo):
         return validate_image_format(photo)
@@ -54,6 +54,7 @@ class CarBrandListingSerializer(serializers.ModelSerializer):
         fields = ('id','name',)
 
 class ListingSerializer(serializers.ModelSerializer):
+
     collection_photos = PhotoCollectionSerializer(read_only=True, many=True)
     user = PublicUserSerializer(read_only=True)
     brand = CarBrandListingSerializer(read_only=True)
@@ -74,7 +75,7 @@ class ListingSerializer(serializers.ModelSerializer):
     currency_original = serializers.ChoiceField(
         choices=CurrencyChoice.choices,
         error_messages={
-            'invalid_choice': 'Некоректне значення валюти.'
+            'invalid_choice': 'Некоректне значення валюти. Доступні валюти: UAH, USD, EUR'
         }
     )
 
@@ -129,6 +130,11 @@ class ListingSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Цієї моделі не існує в обраній марці")
         return attrs
 
+    def validate_price_original(self, price_original):
+        if price_original <= 0:
+            raise serializers.ValidationError("Ціна повинна бути більшою за 0.")
+        return price_original
+
 class ListingUpdateSerializer(serializers.ModelSerializer):
     user = PublicUserSerializer(read_only=True)
     brand = CarBrandListingSerializer(read_only=True)
@@ -171,7 +177,13 @@ class ListingUpdateSerializer(serializers.ModelSerializer):
 
         if brand and model and model.brand.id != brand.id:
             raise serializers.ValidationError("Обрана модель не належить обраній марці, або вказаний бренд не містить такої моделі.")
+
         return attrs
+    def validate_price_original(self, price_original):
+        if price_original <= 0:
+            raise serializers.ValidationError("Ціна повинна бути більшою за 0.")
+        return price_original
+
 
 
 

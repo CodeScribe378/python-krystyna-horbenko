@@ -1,10 +1,11 @@
+import re
 
 BAD_WORDS_UA = [
     "хуй", "хуя", "хую", "хуєм", "хує", "хуї",
     "пизда", "пизди", "пизду", "пиздою", "пиздити",
     "єбати", "єбать", "єбало", "єбаний", "єбучий",
     "курва", "курви", "курвисько",
-    "блядь", "бля", "бляха", "блядина",
+    "блядь", "бля", "блядина",
     "сука", "суки", "сучка", "сучий",
     "мразь", "гандон", "гондон",
     "довбойоб", "долбойоб", "дебіл", "ідіот",
@@ -12,7 +13,8 @@ BAD_WORDS_UA = [
 ]
 def contains_profanity(description: str) -> bool:
     text = description.lower()
-    return any(word in text for word in BAD_WORDS_UA)
-
-
+    for word in BAD_WORDS_UA:
+        if re.search(rf"\b{re.escape(word)}\b", text):
+            return True
+    return False
 

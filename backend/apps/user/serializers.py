@@ -19,6 +19,23 @@ class ProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = ProfileModel
         fields = ('id', 'name', 'surname', 'telephone', )
+        extra_kwargs = {
+            "name": {
+                'error_messages': {
+                    'max_length': "Ім'я не може містити більше 20 символів."
+                },
+            },
+            "surname": {
+                "error_messages": {
+                    'max_length': "Прізвище не може містити більше 20 символів."
+                }
+            },
+            "telephone": {
+                "error_messages": {
+                    'max_length': "Телефон не може містити більше 20 символів."
+                }
+            }
+        }
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -73,6 +90,7 @@ class UserProfileUpdateSerializer(serializers.ModelSerializer):
         instance.profile.save()
 
         return instance
+
 
 
 

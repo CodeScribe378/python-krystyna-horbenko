@@ -14,6 +14,7 @@ class CountryListCreateAPIView(ListCreateAPIView):
     queryset = CountryModel.objects.all()
     serializer_class = CountrySerializer
     permission_classes = [AllowSafeMethods|IsManagerUser | IsSuperUser]
+    pagination_class = None
 
 class CountryRetrieveUpdateDestroyAPIView(RetrieveUpdateDestroyAPIView):
     queryset = CountryModel.objects.all()

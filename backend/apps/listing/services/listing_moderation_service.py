@@ -48,7 +48,10 @@ class ListingModerationService:
     @staticmethod
     def manager_update_description(listing, data):
         if listing.status != StatusChoice.INACTIVE:
-            raise ValidationError({"detail":"«Це оголошення не має неактивного статусу. Воно не підлягає корегуванню з боку менеджерів.»"})
+            raise ValidationError({"detail":"Це оголошення не має неактивного статусу. Воно не підлягає корегуванню з боку менеджерів."})
+        description = data.get("description")
+        if contains_profanity(description):
+            raise ValidationError({"detail": "Ваше оголошення містить ненормативну лексику"})
 
         serializer = DescriptionSerializer(instance=listing, data=data, partial=True)
         serializer.is_valid(raise_exception=True)
