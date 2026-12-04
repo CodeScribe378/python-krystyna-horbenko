@@ -45,20 +45,20 @@ POSTMAN COLLECTION
 ### запуск застосунку
 1. Створіть у кореневій директорії проєкту файл .env і заповніть його змінними оточення.:
 
-SECRET_KEY='django-insecure-l7k79)gzkyz9f7=9j#vm+9@crq!hw_m&vy^t*q(7uly)eozkwb'
-DEBUG=False
-DB_HOST=gateway01.eu-central-1.prod.aws.tidbcloud.com
-DB_PORT=4000
-DB_USERNAME=3Rk2vvzzYvMjM3m.root
-DB_PASSWORD=sgxG866nutdkSzR4
-DB_DATABASE=db
-EMAIL_HOST=smtp.gmail.com
-EMAIL_HOST_USER=kristinahor91@gmail.com
-EMAIL_HOST_PASSWORD=lndmzmcgvhuxijcx
+SECRET_KEY=
+DEBUG=
+DB_HOST=
+DB_PORT=
+DB_USERNAME=
+DB_PASSWORD=
+DB_DATABASE=
+EMAIL_HOST=
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
 EMAIL_PORT=587
 
-CELERY_BROKER_URL=redis://redis:6379/0
-USE_MOCK_SERVICES=True
+CELERY_BROKER_URL=
+USE_MOCK_SERVICES=
 
 #### Проєкт може працювати автономно без зовнішніх сервісів. У режимі заглушок електронні листи виводяться в консоль Docker замість надсилання через SMTP-сервер, а курси валют беруться з тестових даних без звернення до API ПриватБанку.
 
